@@ -1,0 +1,83 @@
+<html>
+
+<head>
+    <title>Calculator</title>
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"> 
+    <style> 
+        button { 
+            color: #000; 
+            background-color: pink; 
+            width: 23%; 
+            height: 30px; 
+            font-weight: bold; 
+            font-family: 'Times New Roman', Times, serif; 
+            font-size: 24px; 
+            cursor: pointer; 
+        } 
+    </style> 
+</head> 
+ 
+<body> 
+    <div style="height:350px; width: 60%; background-color:whitesmoke; margin-left: 20%;"> 
+ 
+        <input type="text" id="display" name="display" style="width: 95%; height: 50px; margin-top: 50px;margin-left: 15px;" readonly> 
+ 
+        <div style="padding-top: 20px;"> 
+            <div style="display: flex; gap: 10px; margin-left: 15px;"> 
+                <button type="button" onclick="appendVal('1')">1</button> 
+                <button type="button" onclick="appendVal('2')">2</button> 
+                <button type="button" onclick="appendVal('3')">3</button> 
+                <button type="button" onclick="operator('+')" style="background-color: rgb(233, 11, 96);">+</button> 
+            </div> 
+            <div style="display: flex; gap: 10px; margin-left: 15px;padding-top: 20px;"> 
+                <button type="button" onclick="appendVal('4')">4</button> 
+                <button type="button" onclick="appendVal('5')">5</button> 
+                <button type="button" onclick="appendVal('6')">6</button> 
+                <button type="button" onclick="operator('-')" style="background-color: rgb(233, 11, 96);">-</button> 
+            </div> 
+            <div style="display: flex; gap: 10px; margin-left: 15px;padding-top: 20px;"> 
+                <button type="button" onclick="appendVal('7')">7</button> 
+                <button type="button" onclick="appendVal('8')">8</button> 
+                <button type="button" onclick="appendVal('9')">9</button> 
+                <button type="button" style="background-color: rgb(233, 11, 96);" onclick="operator('*')">*</button> 
+            </div> 
+            <div style="display: flex; gap: 10px; margin-left: 15px;padding-top: 20px;"> 
+                <button type="button" onclick="appendVal('0')">0</button> 
+                <button type="button" style="background-color: rgb(233, 11, 96);" onclick="reset()">C</button> 
+                <button type="button" style="background-color: rgb(233, 11, 96);" onclick="calculate()">=</button>             
+            <button type="button" style="background-color: rgb(233, 11, 96);" onclick="deleteLast()"> <i class="bi bi-backspace"></i></button> 
+            </div> 
+        </div> 
+    </div> 
+ 
+    <script> 
+         
+        const display = document.getElementById('display'); 
+ 
+        function appendVal(val) { 
+            display.value += val; 
+        } 
+ 
+     
+        function operator(op) { 
+            display.value += op; 
+        } 
+ 
+        function reset() { 
+            display.value = ''; 
+        } 
+function deleteLast() { 
+            display.value = display.value.slice(0, -1); 
+        } 
+        function calculate() { 
+            try { 
+                display.value = eval(display.value); 
+            } catch (err) { 
+                display.value = "Error"; 
+            } 
+        } 
+    </script> 
+</body> 
+ 
+</html> 
